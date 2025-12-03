@@ -19,8 +19,11 @@ export class HashMap {
 
     bucket(key) {
         // takes a key and returns the bucket where the key is or should go to
-        const hashCode = this.hash(key);
-        return this.buckets[hashCode];
+        const index = this.hash(key);
+        if (index < 0 || index >= this.buckets.length) {
+            throw new Error("Trying to access index out of bounds");
+        }
+        return this.buckets[index];
     }
 
     entry(key) {
@@ -76,5 +79,27 @@ export class HashMap {
             total += bucket.length;
         }
         return total;
+    }
+
+    clear() {
+        // removes all entries in the hash map
+        this.buckets = Array.from({ length: this.capacity }, () => []);
+    }
+
+    keys() {
+        // returns an array containing all the keys in the hash map
+        return this.entries().map(entry => entry[0]);
+    }
+
+    values() {
+        // returns an array containing all the values in the hash map
+        return this.entries().map(entry => entry[1]);
+    }
+
+    entries() {
+        // returns an array containing each key, value pair
+        return this.buckets
+        .flat()
+        .map(obj => [obj.key, obj.value]);
     }
 }
