@@ -1,4 +1,4 @@
-# hashmap
+# Hash Map
 
 ## Data Structures Practice: JavaScript Hash Map
 This project is a custom implementation of a Hash Map (or Hash Table) built entirely in JavaScript.
@@ -18,7 +18,7 @@ This basic Hash Map implementation includes the core functionality necessary to 
 
 * `remove(key)`: Deletes the key-value pair from the map.
 
-* `length`: Property containiing the total number of stored key-value pairs.
+* `length`: Property containing the total number of stored key-value pairs.
 
 * `keys()`: Returns an array containing all the keys in the map.
 
