@@ -68,4 +68,13 @@ export class HashMap {
         bucket.splice(index, 1);
         return true;
     }
+
+    length() {
+        // returns the number of stored keys in the hashmap
+        let total = 0;
+        for (const bucket of this.buckets) {
+            total += bucket.length;
+        }
+        return total;
+    }
 }
