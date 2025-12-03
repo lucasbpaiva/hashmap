@@ -3,6 +3,7 @@ export class HashMap {
         this.loadFactor = 0.75;
         this.capacity = 16;
         this.buckets = Array.from({ length: this.capacity }, () => []);
+        this.length = 0;
     }
 
     hash(key) {
@@ -27,6 +28,7 @@ export class HashMap {
     }
 
     entry(key) {
+        // takes a key and returns the corresponding entry if present, returns null otherwise
         const bucket = this.bucket(key);
         for (const entry of bucket) {
             if (entry.key === key) {
@@ -51,6 +53,13 @@ export class HashMap {
 
     set(key, value) {
         // takes key and value arguments and puts the {key, value} pair in a bucket, if key already exists will only update the value
+        if (this.length >= Math.floor(this.loadFactor * this.capacity)) {
+            this.capacity *= 2;
+            const entries = this.entries();
+            this.clear();
+            entries.forEach(item => this.set(item[0], item[1]));
+        }
+        
         const entry = this.entry(key);
         if (entry) {
             entry.value = value;
@@ -59,6 +68,7 @@ export class HashMap {
 
         const bucket = this.bucket(key);
         bucket.push({key, value});
+        this.length++;
     }
 
     remove(key) {
@@ -69,16 +79,8 @@ export class HashMap {
         const entry = this.entry(key);
         const index = bucket.indexOf(entry);
         bucket.splice(index, 1);
+        this.length--;
         return true;
-    }
-
-    length() {
-        // returns the number of stored keys in the hashmap
-        let total = 0;
-        for (const bucket of this.buckets) {
-            total += bucket.length;
-        }
-        return total;
     }
 
     clear() {
