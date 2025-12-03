@@ -53,17 +53,17 @@ export class HashMap {
 
     set(key, value) {
         // takes key and value arguments and puts the {key, value} pair in a bucket, if key already exists will only update the value
+        const entry = this.entry(key);
+        if (entry) {
+            entry.value = value;
+            return;
+        }
+
         if (this.length >= Math.floor(this.loadFactor * this.capacity)) {
             this.capacity *= 2;
             const entries = this.entries();
             this.clear();
             entries.forEach(item => this.set(item[0], item[1]));
-        }
-        
-        const entry = this.entry(key);
-        if (entry) {
-            entry.value = value;
-            return;
         }
 
         const bucket = this.bucket(key);
@@ -86,6 +86,7 @@ export class HashMap {
     clear() {
         // removes all entries in the hash map
         this.buckets = Array.from({ length: this.capacity }, () => []);
+        this.length = 0;
     }
 
     keys() {
