@@ -17,39 +17,55 @@ export class HashMap {
         return hashCode;
     }
 
-    has(key) {
-        // takes a key and returns whether the key is in the hash map
-        const bucket = this.hash(key);
-        for (const entry of bucket) {
-            if (entry.key === key) {
-                return true;
-            }
-        }
-        return false;
+    bucket(key) {
+        // takes a key and returns the bucket where the key is or should go to
+        const hashCode = this.hash(key);
+        return this.buckets[hashCode];
     }
 
-    get(key) {
-        // takes one argument as a key and returns the value that is assigned to this key. If a key is not found, return null
-        const bucket = this.hash(key);
+    entry(key) {
+        const bucket = this.bucket(key);
         for (const entry of bucket) {
             if (entry.key === key) {
-                return entry.value;
+                return entry;
             }
         }
         return null;
     }
 
+    has(key) {
+        // takes a key and returns whether the key is in the hash map
+        const bucket = this.bucket(key);
+        return this.entry(key) ? true : false;
+    }
+
+    get(key) {
+        // takes one argument as a key and returns the value that is assigned to this key. If a key is not found, return null
+        const bucket = this.bucket(key);
+        const entry = this.entry(key);
+        return entry ? entry.value : null;
+    }
+
     set(key, value) {
         // takes key and value arguments and puts the {key, value} pair in a bucket, if key already exists will only update the value
-        const bucket = this.hash(key);
-        if (this.has(key)) {
-            for (const entry of bucket) {
-                if (entry.key === key) {
-                    entry.value = value;
-                    return;
-                }
-            }
+        const entry = this.entry(key);
+        if (entry) {
+            entry.value = value;
+            return;
         }
+
+        const bucket = this.bucket(key);
         bucket.push({key, value});
+    }
+
+    remove(key) {
+        // removes the entry with the key passed as argument and returns true if key in HashMap, returns false otherwise
+        if (!this.has(key)) return false;
+
+        const bucket = this.bucket(key);
+        const entry = this.entry(key);
+        const index = bucket.indexOf(entry);
+        bucket.splice(index, 1);
+        return true;
     }
 }
